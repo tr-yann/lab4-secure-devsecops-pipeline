@@ -1,2 +1,46 @@
-# lab4-secure-devsecops-pipeline
-End-to-end secure CI/CD pipeline using GitHub Actions, SAST, DAST, and container scanning to enforce DevSecOps policies without slowing down delivery.
+# Lab 4: Secure DevSecOps Pipeline
+
+🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
+
+## Business Problem
+A product engineering team ships software rapidly, but security reviews are manual and happen right before release. This causes delays and missed vulnerabilities. Leadership wants security integrated directly into the CI/CD pipeline without slowing down developer velocity.
+
+## Key Features
+- **Automated Security Gates:** GitHub Actions pipeline that automatically scans code, dependencies, and containers on every pull request.
+- **Threat Modeling:** A STRIDE-based threat model for a sample application to identify risks before code is written.
+- **Policy as Code:** Clear rules on which security findings block a merge and which only generate a warning.
+- **Metrics:** Tracking the time added to the pipeline and the percentage of vulnerabilities caught before production.
+
+## Repository Structure
+- `01-context/`: Business problem and scope.
+- `02-architecture/`: Threat model and pipeline architecture diagrams.
+- `03-implementation/`: GitHub Actions workflow, sample app, and Dockerfile.
+- `04-operations/`: Metrics and developer guidance.
+- `05-governance/`: Secure SDLC policy.
+
+---
+
+<details>
+<summary><b>🇫🇷 Cliquez ici pour lire la version française</b></summary>
+
+<br>
+
+# Lab 4 : Pipeline DevSecOps Sécurisé
+
+## Le Problème Métier
+Une équipe d'ingénierie produit livre des logiciels rapidement, mais les revues de sécurité sont manuelles et ont lieu juste avant la sortie. Cela provoque des retards et des vulnérabilités manquées. La direction veut intégrer la sécurité directement dans le pipeline CI/CD sans ralentir la vélocité des développeurs.
+
+## Fonctionnalités Clés
+- **Barrières de Sécurité Automatisées :** Pipeline GitHub Actions qui scanne automatiquement le code, les dépendances et les conteneurs à chaque pull request.
+- **Modélisation des Menaces :** Un modèle de menace basé sur STRIDE pour une application d'exemple afin d'identifier les risques avant l'écriture du code.
+- **Politique as Code :** Des règles claires sur les résultats de sécurité qui bloquent un merge et ceux qui ne génèrent qu'un avertissement.
+- **Métriques :** Suivi du temps ajouté au pipeline et du pourcentage de vulnérabilités détectées avant la production.
+
+## Structure du Répertoire
+- `01-context/` : Problème métier et périmètre.
+- `02-architecture/` : Modèle de menace et diagrammes d'architecture du pipeline.
+- `03-implementation/` : Workflow GitHub Actions, application d'exemple et Dockerfile.
+- `04-operations/` : Métriques et conseils aux développeurs.
+- `05-governance/` : Politique de SDLC sécurisé.
+
+</details>
