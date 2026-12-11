@@ -1,4 +1,4 @@
-# Lab 4: Secure DevSecOps Pipeline
+﻿# Lab 4: Secure DevSecOps Pipeline
 
 🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
 

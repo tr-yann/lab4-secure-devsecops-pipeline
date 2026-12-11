@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](pipeline-architecture_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](pipeline-architecture_en.md) | 🇫🇷 Version Française
 
 # Architecture du Pipeline
 

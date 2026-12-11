@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](threat-model_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](threat-model_en.md) | 🇫🇷 Version Française
 
 # Modèle de Menace de l'Application (STRIDE)
 
