@@ -22,3 +22,4 @@ The pipeline enforces the following rules:
 
 ### 4. Continuous Deployment (On Merge to Main)
 If the Pull Request is merged, the pipeline builds the final Docker image and pushes it to the registry. The pipeline also signs the image using Cosign to guarantee its integrity.
+

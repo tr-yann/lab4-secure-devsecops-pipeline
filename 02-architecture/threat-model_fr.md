@@ -32,3 +32,4 @@ L'application d'exemple est une simple API Python Flask qui gère l'authentifica
 ### 6. Élévation de Privilèges (Autorisation)
 - **Threat** : Un utilisateur standard obtient un accès administratif en raison de contrôles d'accès défaillants.
 - **Atténuation** : Implémenter des contrôles stricts de contrôle d'accès basé sur les rôles (RBAC) sur chaque point de terminaison.
+

@@ -14,3 +14,4 @@
 ## Residual Risks
 - The pipeline currently relies on GitHub hosted runners. For highly regulated environments, self hosted runners with strict network controls would be required.
 - The sample application is intentionally vulnerable. In a real project, developers must be trained on secure coding practices to avoid writing these flaws in the first place.
+

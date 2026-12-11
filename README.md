@@ -14,7 +14,7 @@ A product engineering team ships software rapidly, but security reviews are manu
 ## Repository Structure
 - `01-context/`: Business problem and scope.
 - `02-architecture/`: Threat model and pipeline architecture diagrams.
-- `03-implementation/`: GitHub Actions workflow, sample app, and Dockerfile.
+- `03-put in placeation/`: GitHub Actions workflow, sample app, and Dockerfile.
 - `04-operations/`: Metrics and developer guidance.
 - `05-governance/`: Secure SDLC policy.
 
@@ -39,8 +39,9 @@ Une équipe d'ingénierie produit livre des logiciels rapidement, mais les revue
 ## Structure du Répertoire
 - `01-context/` : Problème métier et périmètre.
 - `02-architecture/` : Modèle de menace et diagrammes d'architecture du pipeline.
-- `03-implementation/` : Workflow GitHub Actions, application d'exemple et Dockerfile.
+- `03-put in placeation/` : Workflow GitHub Actions, application d'exemple et Dockerfile.
 - `04-operations/` : Métriques et conseils aux développeurs.
 - `05-governance/` : Politique de SDLC sécurisé.
 
 </details>
+

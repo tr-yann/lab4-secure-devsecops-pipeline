@@ -22,3 +22,4 @@ Le pipeline applique les règles suivantes :
 
 ### 4. Déploiement Continu (Sur Merge vers Main)
 Si la Pull Request est fusionnée, le pipeline construit l'image Docker finale et la pousse vers le registre. Le pipeline signe également l'image en utilisant Cosign pour garantir son intégrité.
+
