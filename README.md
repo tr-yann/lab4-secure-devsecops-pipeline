@@ -1,6 +1,6 @@
 ﻿# Lab 4: Secure DevSecOps Pipeline
 
-🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
+English Version (Scroll down for French Version)
 
 ## Business Problem
 A product engineering team ships software rapidly, but security reviews are manual and happen right before release. This causes delays and missed vulnerabilities. Leadership wants security integrated directly into the CI/CD pipeline without slowing down developer velocity.
@@ -21,7 +21,7 @@ A product engineering team ships software rapidly, but security reviews are manu
 ---
 
 <details>
-<summary><b>🇫🇷 Cliquez ici pour lire la version française</b></summary>
+<summary><b>Cliquez ici pour lire la version française</b></summary>
 
 <br>
 
@@ -44,6 +44,7 @@ Une équipe d'ingénierie produit livre des logiciels rapidement, mais les revue
 - `05-governance/` : Politique de SDLC sécurisé.
 
 </details>
+
 
 
 

@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
+﻿[Read in English](retrospective_en.md) | Version Française
 
 # Retour d'Expérience : Lab 4
 
@@ -14,4 +14,5 @@
 ## Risques Résiduels
 - Le pipeline s'appuie actuellement sur des runners hébergés par GitHub. Pour les environnements hautement réglementés, des runners auto-hébergés avec des contrôles réseau stricts seraient nécessaires.
 - L'application d'exemple est intentionnellement vulnérable. Dans un vrai projet, les développeurs doivent être formés aux pratiques de codage sécurisé pour éviter d'écrire ces failles en premier lieu.
+
 

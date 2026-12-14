@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](context_en.md) | 🇫🇷 Version Française
+﻿[Read in English](context_en.md) | Version Française
 
 # Contexte : Pipeline DevSecOps Sécurisé
 
@@ -15,4 +15,5 @@ Une entreprise SaaS de taille moyenne a connu une croissance rapide. L'équipe d
 2. **Sécurité des Conteneurs :** L'image Docker construite est scannée pour les vulnérabilités connues avant d'être poussée vers le registre.
 3. **Empathie pour les Développeurs :** Le pipeline ne bloque un merge que pour les problèmes de gravité critique ou élevée. Les problèmes moyens et faibles génèrent des avertissements.
 4. **Vitesse :** Les étapes de sécurité ajoutent moins de 3 minutes au temps d'exécution total du pipeline.
+
 

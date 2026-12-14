@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](context_fr.md) | English Version
 
 # Context: Secure DevSecOps Pipeline
 
@@ -15,4 +15,5 @@ A mid sized SaaS company has experienced rapid growth. The engineering team depl
 2. **Container Security:** The built Docker image is scanned for known vulnerabilities before it is pushed to the registry.
 3. **Developer Empathy:** The pipeline only blocks a merge for critical or high severity issues. Medium and low issues generate warnings.
 4. **Speed:** The security steps add less than 3 minutes to the total pipeline execution time.
+
 

@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](threat-model_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](threat-model_fr.md) | English Version
 
 # Application Threat Model (STRIDE)
 
@@ -32,4 +32,5 @@ The sample application is a simple Python Flask API that handles user authentica
 ### 6. Elevation of Privilege (Authorization)
 - **Threat**: A standard user gains administrative access due to broken access controls.
 - **Mitigation**: put in place strict Role Based Access Control (RBAC) checks on every endpoint.
+
 
