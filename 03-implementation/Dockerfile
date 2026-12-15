@@ -12,9 +12,12 @@ RUN apt-get update \
 
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
-    && python -m pip install --no-cache-dir --force-reinstall "setuptools>=78.1.1" \
-    && python -c "import setuptools; assert tuple(map(int, setuptools.__version__.split('.')[:2])) >= (78, 1)" \
     && python -m pip install --no-cache-dir -r requirements.txt \
+    # Re-assert the patched version AFTER dependency resolution, because a
+    # transitive dependency may otherwise downgrade setuptools.
+    && python -m pip install --no-cache-dir --upgrade --force-reinstall "setuptools>=78.1.1" \
+    && python -c "import setuptools; assert tuple(map(int, setuptools.__version__.split('.')[:2])) >= (78, 1)" \
+    && python -m pip check \
     && useradd --system --uid 10001 --create-home app
 COPY --chown=app:app secure_app.py wsgi.py ./
 
