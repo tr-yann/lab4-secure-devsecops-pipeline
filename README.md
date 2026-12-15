@@ -24,7 +24,8 @@ The vulnerable app.py is a seeded SAST training fixture and must never be deploy
 
 ## Additional language resource / Ressource linguistique complémentaire
 
-- [Security demonstration notes (FR) / Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES_fr.md)
+- [Security demonstration notes (EN)](03-implementation/SECURITY-NOTES.md)
+- [Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES_fr.md)
 
 
 ---
@@ -47,7 +48,7 @@ Une équipe d'ingénierie produit livre des logiciels rapidement, mais les revue
 
 ## Test de sécurité négatif intentionnel
 
-Le fichier app.py contient volontairement des faiblesses destinées à l'exercice SAST et ne doit jamais être déployé. L'application secure_app.py est le seul code copié dans le conteneur d'exécution. Le workflow secure-pipeline conserve volontairement l'échec bloquant de Semgrep, vérifie les identifiants de règles attendus, puis construit, teste et analyse l'image sécurisée. Voir 03-implementation/SECURITY-NOTES.md pour la distinction et les preuves.
+Le fichier app.py contient volontairement des faiblesses destinées à l'exercice SAST et ne doit jamais être déployé. L'application secure_app.py est le seul code copié dans le conteneur d'exécution. Le workflow secure-pipeline conserve volontairement l'échec bloquant de Semgrep, vérifie les identifiants de règles attendus, puis construit, teste et analyse l'image sécurisée. Voir 03-implementation/SECURITY-NOTES_fr.md pour la distinction et les preuves.
 
 ## Structure du Répertoire
 - `01-context/` : Problème métier et périmètre.
