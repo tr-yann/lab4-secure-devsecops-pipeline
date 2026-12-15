@@ -40,6 +40,33 @@ jobs:
         run: |
           semgrep scan --config auto --error 03-implementation/app.py
 
+      - name: Verify seeded SAST findings are detected
+        if: always()
+        run: |
+          set +e
+          semgrep scan --config auto --json --output semgrep-results.json 03-implementation/app.py
+          scan_status=$?
+          set -e
+          if [ "$scan_status" -gt 1 ]; then
+            echo "Semgrep execution error: $scan_status"
+            exit "$scan_status"
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("semgrep-results.json").read_text(encoding="utf-8"))
+          found = {item.get("check_id") for item in report.get("results", [])}
+          expected = {
+              "python.django.security.injection.tainted-sql-string.tainted-sql-string",
+              "python.flask.security.injection.tainted-sql-string.tainted-sql-string",
+              "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+          }
+          missing = expected - found
+          if missing:
+              raise SystemExit(f"Seeded vulnerable fixture was not fully detected: {sorted(missing)}")
+          print(f"Expected vulnerable fixture detected: {len(report.get('results', []))} findings.")
+          PY
       - name: Build Docker Image
         if: always()
         run: |
