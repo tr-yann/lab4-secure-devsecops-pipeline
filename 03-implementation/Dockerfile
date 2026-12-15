@@ -1,23 +1,22 @@
-FROM python:3.12-alpine
+FROM python:3.12-alpine AS builder
+
+WORKDIR /build
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+FROM alpine:3.25
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
-WORKDIR /app
+    PYTHONPATH=/usr/local/lib/python3.12/site-packages
 
-RUN apk upgrade --no-cache \
-    && if apk info -e py3-setuptools >/dev/null 2>&1; then apk del py3-setuptools; fi \
+RUN apk add --no-cache python3 ca-certificates \
     && adduser -D -u 10001 app
 
-COPY requirements.txt .
-RUN python -m pip install --no-cache-dir --upgrade pip \
-    && python -m pip install --no-cache-dir -r requirements.txt \
-    && python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1" \
-    && python -c "import setuptools; assert tuple(map(int, setuptools.__version__.split('.')[:2])) >= (78, 1), setuptools.__version__" \
-    && python -m pip check
-
-COPY --chown=app:app secure_app.py wsgi.py ./
+COPY --from=builder /install/lib/python3.12/site-packages/ /usr/local/lib/python3.12/site-packages/
+COPY --chown=app:app secure_app.py wsgi.py /app/
+WORKDIR /app
 
 USER 10001:10001
 EXPOSE 5000
-CMD ["gunicorn", "--workers", "2", "--bind", "0.0.0.0:5000", "wsgi:app"]
+CMD ["python3", "-m", "gunicorn", "--workers", "2", "--bind", "0.0.0.0:5000", "wsgi:app"]
