@@ -5,8 +5,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app
 
-# Refresh Debian security fixes and remove the distro setuptools package if
-# present; Trivy scans both OS and Python package databases independently.
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && for package in python3-setuptools python3-pkg-resources; do \
@@ -17,12 +15,11 @@ RUN apt-get update \
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir -r requirements.txt \
-    # setuptools is a build-time utility and is not required by this runtime app.
-    # Remove it entirely so no stale base-image metadata remains detectable.
     && python -m pip uninstall -y setuptools \
-    && find /usr -type d \\( -name 'setuptools-*.dist-info' -o -name 'setuptools.egg-info' \\) -prune -exec rm -rf {} + \
+    && find /usr -type d \( -name 'setuptools-*.dist-info' -o -name 'setuptools.egg-info' \) -prune -exec rm -rf {} + \
     && python -m pip check \
     && useradd --system --uid 10001 --create-home app
+
 COPY --chown=app:app secure_app.py wsgi.py ./
 
 USER 10001:10001
