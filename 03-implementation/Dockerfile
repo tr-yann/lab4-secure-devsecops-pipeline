@@ -11,7 +11,7 @@ RUN apk upgrade --no-cache \
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir -r requirements.txt \
-    && python -m pip uninstall -y setuptools || true
+    && if python -m pip show setuptools >/dev/null 2>&1; then python -m pip uninstall -y setuptools; fi
 
 COPY --chown=app:app secure_app.py wsgi.py ./
 
