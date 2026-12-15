@@ -9,7 +9,9 @@ WORKDIR /app
 # present; Trivy scans both OS and Python package databases independently.
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
-    && if dpkg-query -W -f='${Status}' python3-setuptools 2>/dev/null | grep -q 'install ok installed'; then apt-get purge -y python3-setuptools; fi \
+    && for package in python3-setuptools python3-pkg-resources; do \
+        if dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q 'install ok installed'; then apt-get purge -y "$package"; fi; \
+    done \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
