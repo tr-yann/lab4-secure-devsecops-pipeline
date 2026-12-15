@@ -6,6 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apk upgrade --no-cache \
+    && if apk info -e py3-setuptools >/dev/null 2>&1; then apk del py3-setuptools; fi \
     && adduser -D -u 10001 app
 
 COPY requirements.txt .
