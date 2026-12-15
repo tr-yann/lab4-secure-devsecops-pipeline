@@ -80,3 +80,9 @@ def test_sql_injection_payload_does_not_bypass_authentication(client):
 
     assert response.status_code == 401
     assert response.get_json() == {"error": "Invalid credentials"}
+
+
+def test_health_endpoint_is_available(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
