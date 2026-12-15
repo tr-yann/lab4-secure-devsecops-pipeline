@@ -54,9 +54,18 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: 'lab4-secure-app:${{ github.sha }}'
-          format: 'table'
+          format: 'json'
+          output: 'trivy-results.json'
           exit-code: '1'
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
           cache: false
+      - name: Report vulnerable package locations
+        if: always()
+        run: |
+          if [ -s trivy-results.json ]; then
+            jq -r '.Results[]?.Vulnerabilities[]? | [.PkgName, .InstalledVersion, .PkgPath, .VulnerabilityID] | @tsv' trivy-results.json || true
+          else
+            echo "Trivy JSON report was not generated."
+          fi
