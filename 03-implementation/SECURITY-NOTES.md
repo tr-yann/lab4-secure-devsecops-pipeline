@@ -1,0 +1,7 @@
+# Security demonstration boundaries
+
+The file `app.py` is an intentionally vulnerable training fixture used to demonstrate SAST detection of hard-coded values, weak password hashing, SQL injection and unsafe debug configuration. It is not a deployable application and must never be exposed to a network or used with real credentials or data.
+
+For a safer implementation pattern, see `secure_app.py` and its tests. The companion implementation demonstrates parameterised SQL, Werkzeug password hashing, input validation and the deliberate absence of an improvised bearer token. It is still a teaching example, not a production identity system.
+
+The CI pipeline should treat findings in the vulnerable fixture as expected training findings and should not package or deploy that fixture. Production release gates must scan the deployable application separately.
