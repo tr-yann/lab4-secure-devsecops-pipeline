@@ -22,6 +22,11 @@ The vulnerable app.py is a seeded SAST training fixture and must never be deploy
 - `04-operations/`: Metrics and developer guidance.
 - `05-governance/`: Secure SDLC policy.
 
+## Additional language resource / Ressource linguistique complémentaire
+
+- [Security demonstration notes (FR) / Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES_fr.md)
+
+
 ---
 
 <details>
