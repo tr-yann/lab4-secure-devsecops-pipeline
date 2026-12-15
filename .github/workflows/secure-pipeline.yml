@@ -45,6 +45,10 @@ jobs:
         run: |
           docker build -t lab4-vulnerable-fixture:latest 03-implementation/
 
+      - name: Inspect Python package metadata in runtime image
+        if: always()
+        run: |
+          docker run --rm --entrypoint sh lab4-vulnerable-fixture:latest -c 'find / -iname "*setuptools*" -print 2>/dev/null || true'
       - name: Container Vulnerability Scanning (Trivy)
         if: always()
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
