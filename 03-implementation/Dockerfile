@@ -5,16 +5,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app
 
-# Refresh Debian security fixes before installing application dependencies.
+# Refresh Debian security fixes and remove the distro setuptools package if
+# present; Trivy scans both OS and Python package databases independently.
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
+    && if dpkg-query -W -f='${Status}' python3-setuptools 2>/dev/null | grep -q 'install ok installed'; then apt-get purge -y python3-setuptools; fi \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir -r requirements.txt \
-    # Re-assert the patched version AFTER dependency resolution, because a
-    # transitive dependency may otherwise downgrade setuptools.
     && python -m pip install --no-cache-dir --upgrade --force-reinstall "setuptools>=78.1.1" \
     && python -c "import setuptools; assert tuple(map(int, setuptools.__version__.split('.')[:2])) >= (78, 1)" \
     && python -m pip check \
