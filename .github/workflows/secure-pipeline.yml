@@ -45,10 +45,35 @@ jobs:
         run: |
           docker build -t lab4-secure-app:${{ github.sha }} 03-implementation/
 
-      - name: Inspect Python package metadata in runtime image
+      - name: Smoke-test secure runtime image
         if: always()
         run: |
-          docker run --rm --entrypoint sh lab4-secure-app:${{ github.sha }} -c 'find / -iname "*setuptools*" -print 2>/dev/null || true'
+          docker run -d --name lab4-smoke -p 127.0.0.1:5000:5000 lab4-secure-app:${{ github.sha }}
+          trap 'docker rm -f lab4-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:5000/health; then
+              echo "Secure runtime health endpoint responded."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Secure runtime did not become healthy."
+          docker logs lab4-smoke
+          exit 1
+      - name: Assert runtime image excludes build tooling
+        if: always()
+        run: |
+          docker run --rm --entrypoint sh lab4-secure-app:${{ github.sha }} -c '
+            if find /usr/local/lib/python3.12/site-packages -maxdepth 1 -iname "setuptools*" -print | grep -q .; then
+              echo "Unexpected setuptools package in runtime image."
+              exit 1
+            fi
+            if apk info -e py3-setuptools >/dev/null 2>&1; then
+              echo "Unexpected Alpine setuptools package in runtime image."
+              exit 1
+            fi
+            echo "No setuptools package in runtime image."
+          '
       - name: Container Vulnerability Scanning (Trivy)
         if: always()
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
