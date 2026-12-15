@@ -16,6 +16,7 @@ COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir -r requirements.txt \
     && python -m pip install --no-cache-dir --upgrade --force-reinstall "setuptools>=78.1.1" \
+    && python -c "import pathlib, setuptools, site, shutil; v=setuptools.__version__; [shutil.rmtree(p) for root in site.getsitepackages() for p in pathlib.Path(root).glob('setuptools-*.dist-info') if p.name != f'setuptools-{v}.dist-info']" \
     && python -c "import setuptools; assert tuple(map(int, setuptools.__version__.split('.')[:2])) >= (78, 1)" \
     && python -m pip check \
     && useradd --system --uid 10001 --create-home app
