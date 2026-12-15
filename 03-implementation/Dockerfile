@@ -17,9 +17,10 @@ RUN apt-get update \
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir -r requirements.txt \
-    && python -m pip install --no-cache-dir --upgrade --force-reinstall "setuptools>=78.1.1" \
-    && python -c "import pathlib, setuptools, site, shutil; v=setuptools.__version__; [shutil.rmtree(p) for root in site.getsitepackages() for p in pathlib.Path(root).glob('setuptools-*.dist-info') if p.name != f'setuptools-{v}.dist-info']" \
-    && python -c "import setuptools; assert tuple(map(int, setuptools.__version__.split('.')[:2])) >= (78, 1)" \
+    # setuptools is a build-time utility and is not required by this runtime app.
+    # Remove it entirely so no stale base-image metadata remains detectable.
+    && python -m pip uninstall -y setuptools \
+    && find /usr -type d \\( -name 'setuptools-*.dist-info' -o -name 'setuptools.egg-info' \\) -prune -exec rm -rf {} + \
     && python -m pip check \
     && useradd --system --uid 10001 --create-home app
 COPY --chown=app:app secure_app.py wsgi.py ./
