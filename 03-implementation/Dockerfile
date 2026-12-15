@@ -11,7 +11,9 @@ RUN apk upgrade --no-cache \
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir -r requirements.txt \
-    && if python -m pip show setuptools >/dev/null 2>&1; then python -m pip uninstall -y setuptools; fi
+    && python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1" \
+    && python -c "import setuptools; assert tuple(map(int, setuptools.__version__.split('.')[:2])) >= (78, 1), setuptools.__version__" \
+    && python -m pip check
 
 COPY --chown=app:app secure_app.py wsgi.py ./
 
