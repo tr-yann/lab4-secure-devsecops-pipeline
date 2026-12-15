@@ -11,8 +11,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip setuptools \
-    && pip install --no-cache-dir -r requirements.txt \
+RUN python -m pip install --no-cache-dir --upgrade pip \
+    && python -m pip install --no-cache-dir --force-reinstall "setuptools>=78.1.1" \
+    && python -c "import setuptools; assert tuple(map(int, setuptools.__version__.split('.')[:2])) >= (78, 1)" \
+    && python -m pip install --no-cache-dir -r requirements.txt \
     && useradd --system --uid 10001 --create-home app
 COPY --chown=app:app secure_app.py wsgi.py ./
 
