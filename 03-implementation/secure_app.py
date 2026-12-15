@@ -34,6 +34,10 @@ def create_app(database: str | Path = "users.db") -> Flask:
             """
         )
 
+    @app.get("/health")
+    def health():
+        return jsonify({"status": "ok"}), 200
+
     @app.post("/login")
     def login():
         data = request.get_json(silent=True)
