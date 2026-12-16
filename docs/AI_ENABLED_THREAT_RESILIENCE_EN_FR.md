@@ -11,3 +11,11 @@ Considérer les outils de test autonomes comme des accélérateurs de tests, et 
 Ajouter une revue de modélisation des menaces, des exigences de sécurité, SAST/DAST/SCA, l'analyse des secrets, des conteneurs et de l'IaC, la génération du SBOM, la vérification de provenance et de signature, ainsi que les preuves d'approbation de mise en production.
 
 Conserver le code volontairement vulnérable utilisé comme fixture Semgrep. Il ne doit pas entrer dans l'image d'exécution de production. Expliquer la différence entre le résultat attendu de détection et le workflow de qualité du dépôt.
+
+## Secure release evidence | EN / FR
+
+### English
+Retain threat-model approval, scan versions, finding disposition, SBOM, build identity, artefact digest, provenance/signature verification and release approval. A finding may be waived only with documented owner, rationale, compensating control, expiry and retest. Keep the intentionally vulnerable Semgrep fixture isolated from the secure runtime artefact.
+
+### Français
+Conserver l'approbation du modèle de menace, les versions des scanners, le traitement des constats, le SBOM, l'identité du build, le digest de l'artefact, la vérification de provenance/signature et l'approbation de livraison. Toute dérogation doit avoir un responsable, une justification, une mesure compensatoire, une échéance et un contre-test. Isoler la fixture Semgrep volontairement vulnérable de l'artefact d'exécution sécurisé.
