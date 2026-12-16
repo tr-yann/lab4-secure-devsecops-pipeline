@@ -19,3 +19,11 @@ Retain threat-model approval, scan versions, finding disposition, SBOM, build id
 
 ### Français
 Conserver l'approbation du modèle de menace, les versions des scanners, le traitement des constats, le SBOM, l'identité du build, le digest de l'artefact, la vérification de provenance/signature et l'approbation de livraison. Toute dérogation doit avoir un responsable, une justification, une mesure compensatoire, une échéance et un contre-test. Isoler la fixture Semgrep volontairement vulnérable de l'artefact d'exécution sécurisé.
+
+## Practical learning and validation | EN / FR
+
+### English
+Use [pwn.college](https://pwn.college/) as an optional hands-on learning resource for Linux, program security, system security, software exploitation and web security. Relevant practice can reinforce this lab's secure coding and testing objectives and complement Labs 8, 11 and 17. Keep practice within the platform's authorised environment. Do not copy challenge solutions into this repository or claim completion without personal completion evidence. This lab's CI tests remain the authoritative evidence for the implementation contained here.
+
+### Français
+Utiliser [pwn.college](https://pwn.college/) comme ressource facultative de formation pratique sur Linux, la sécurité des programmes et des systèmes, l'exploitation logicielle et la sécurité web. Ces exercices peuvent renforcer les objectifs de développement sécurisé et de test de ce laboratoire, ainsi que compléter les Labs 8, 11 et 17. Réaliser les exercices uniquement dans l'environnement autorisé de la plateforme. Ne pas copier les solutions dans ce dépôt ni déclarer un exercice terminé sans preuve de réalisation personnelle. Les tests CI de ce laboratoire restent les preuves de référence pour l'implémentation du dépôt.
