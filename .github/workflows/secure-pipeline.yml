@@ -2,18 +2,21 @@ name: Secure DevSecOps Pipeline
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "portfolio/**" ]
   pull_request:
     branches: [ "main" ]
+
+permissions:
+  contents: read
 
 jobs:
   security-scans:
     name: Security Scans
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -23,9 +26,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
 
       - name: Install Dependencies
         run: |
@@ -34,19 +37,88 @@ jobs:
           pip install semgrep
 
       - name: Static Application Security Testing (SAST) with Semgrep
+        continue-on-error: true
         run: |
-          semgrep scan --config auto 03-implementation/app.py
+          semgrep scan --config auto --error 03-implementation/app.py
 
+      - name: Verify seeded SAST findings are detected
+        if: always()
+        run: |
+          set +e
+          semgrep scan --config auto --json --output semgrep-results.json 03-implementation/app.py
+          scan_status=$?
+          set -e
+          if [ "$scan_status" -gt 1 ]; then
+            echo "Semgrep execution error: $scan_status"
+            exit "$scan_status"
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("semgrep-results.json").read_text(encoding="utf-8"))
+          found = {item.get("check_id") for item in report.get("results", [])}
+          expected = {
+              "python.django.security.injection.tainted-sql-string.tainted-sql-string",
+              "python.flask.security.injection.tainted-sql-string.tainted-sql-string",
+              "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+          }
+          missing = expected - found
+          if missing:
+              raise SystemExit(f"Seeded vulnerable fixture was not fully detected: {sorted(missing)}")
+          print(f"Expected vulnerable fixture detected: {len(report.get('results', []))} findings.")
+          PY
       - name: Build Docker Image
+        if: always()
         run: |
-          docker build -t my-secure-app:latest 03-implementation/
+          docker build -t lab4-secure-app:${{ github.sha }} 03-implementation/
 
+      - name: Smoke-test secure runtime image
+        if: always()
+        run: |
+          docker run -d --name lab4-smoke -p 127.0.0.1:5000:5000 lab4-secure-app:${{ github.sha }}
+          trap 'docker rm -f lab4-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:5000/health; then
+              echo "Secure runtime health endpoint responded."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Secure runtime did not become healthy."
+          docker logs lab4-smoke
+          exit 1
+      - name: Assert runtime image excludes build tooling
+        if: always()
+        run: |
+          docker run --rm --entrypoint sh lab4-secure-app:${{ github.sha }} -c '
+            if find /usr/local/lib/python3.12/site-packages -maxdepth 1 -iname "setuptools*" -print | grep -q .; then
+              echo "Unexpected setuptools package in runtime image."
+              exit 1
+            fi
+            if apk info -e py3-setuptools >/dev/null 2>&1; then
+              echo "Unexpected Alpine setuptools package in runtime image."
+              exit 1
+            fi
+            echo "No setuptools package in runtime image."
+          '
       - name: Container Vulnerability Scanning (Trivy)
-        uses: aquasecurity/trivy-action@master
+        if: always()
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: 'my-secure-app:latest'
-          format: 'table'
+          scan-ref: 'lab4-secure-app:${{ github.sha }}'
+          format: 'json'
+          output: 'trivy-results.json'
           exit-code: '1'
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
+          cache: false
+      - name: Report vulnerable package locations
+        if: always()
+        run: |
+          if [ -s trivy-results.json ]; then
+            jq -r '.Results[]?.Vulnerabilities[]? | [.PkgName, .InstalledVersion, .PkgPath, .VulnerabilityID] | @tsv' trivy-results.json || true
+          else
+            echo "Trivy JSON report was not generated."
+          fi

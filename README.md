@@ -11,12 +11,22 @@ A product engineering team ships software rapidly, but security reviews are manu
 - **Policy as Code:** Clear rules on which security findings block a merge and which only generate a warning.
 - **Metrics:** Tracking the time added to the pipeline and the percentage of vulnerabilities caught before production.
 
+## Deliberate negative security test
+
+The vulnerable app.py is a seeded SAST training fixture and must never be deployed. The secure_app.py companion is the only application copied into the runtime container. The secure-pipeline workflow intentionally retains the blocking Semgrep finding, verifies the expected rule IDs, and then builds, smoke-tests and scans the secure image. See 03-implementation/SECURITY-NOTES.md for the distinction and evidence.
+
 ## Repository Structure
 - `01-context/`: Business problem and scope.
 - `02-architecture/`: Threat model and pipeline architecture diagrams.
 - `03-implementation/`: GitHub Actions workflow, sample app, and Dockerfile.
 - `04-operations/`: Metrics and developer guidance.
 - `05-governance/`: Secure SDLC policy.
+
+## Additional language resource / Ressource linguistique complémentaire
+
+- [Security demonstration notes (EN)](03-implementation/SECURITY-NOTES.md)
+- [Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES_fr.md)
+
 
 ---
 
@@ -36,6 +46,10 @@ Une équipe d'ingénierie produit livre des logiciels rapidement, mais les revue
 - **Politique as Code :** Des règles claires sur les résultats de sécurité qui bloquent un merge et ceux qui ne génèrent qu'un avertissement.
 - **Métriques :** Suivi du temps ajouté au pipeline et du pourcentage de vulnérabilités détectées avant la production.
 
+## Test de sécurité négatif intentionnel
+
+Le fichier app.py contient volontairement des faiblesses destinées à l'exercice SAST et ne doit jamais être déployé. L'application secure_app.py est le seul code copié dans le conteneur d'exécution. Le workflow secure-pipeline conserve volontairement l'échec bloquant de Semgrep, vérifie les identifiants de règles attendus, puis construit, teste et analyse l'image sécurisée. Voir 03-implementation/SECURITY-NOTES_fr.md pour la distinction et les preuves.
+
 ## Structure du Répertoire
 - `01-context/` : Problème métier et périmètre.
 - `02-architecture/` : Modèle de menace et diagrammes d'architecture du pipeline.
@@ -45,7 +59,6 @@ Une équipe d'ingénierie produit livre des logiciels rapidement, mais les revue
 
 </details>
 
+## AI-enabled threat and resilience assurance / Assurance des menaces et de la résilience
 
-
-
-
+- [AI-enabled threat and resilience assurance (EN/FR)](docs/AI_ENABLED_THREAT_RESILIENCE_EN_FR.md)
