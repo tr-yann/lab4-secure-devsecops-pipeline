@@ -1,5 +1,9 @@
 ﻿# Lab 4: Secure DevSecOps Pipeline
 
+[English](#english-version) | [Français](#french-version)
+
+<a id="english-version"></a>
+
 English Version (Scroll down for French Version)
 
 ## Business Problem
@@ -27,6 +31,13 @@ The vulnerable app.py is a seeded SAST training fixture and must never be deploy
 - [Security demonstration notes (EN)](03-implementation/SECURITY-NOTES.md)
 - [Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES_fr.md)
 
+## Governance and operating documents / Documents de gouvernance et d'exploitation
+
+- [Pipeline metrics (EN)](04-operations/metrics_en.md)
+- [Métriques du pipeline (FR)](04-operations/metrics_fr.md)
+- [Application security policy (EN)](05-governance/appsec-policy_en.md)
+- [Politique de sécurité applicative (FR)](05-governance/appsec-policy_fr.md)
+
 
 ---
 
@@ -35,6 +46,7 @@ The vulnerable app.py is a seeded SAST training fixture and must never be deploy
 
 <br>
 
+<a id="french-version"></a>
 # Lab 4 : Pipeline DevSecOps Sécurisé
 
 ## Le Problème Métier
