@@ -66,6 +66,23 @@ jobs:
             echo "No Python tests are defined in this repository."
             exit 1
           fi
+      - name: Validate Markdown documentation
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          empty = []
+          for path in Path(".").rglob("*.md"):
+              if any(part in {".git", ".venv", "venv"} for part in path.parts):
+                  continue
+              content = path.read_text(encoding="utf-8-sig").strip()
+              if not content:
+                  empty.append(str(path))
+          if empty:
+              raise SystemExit("Empty Markdown files: " + ", ".join(empty))
+          print("All Markdown files contain substantive content.")
+          PY
+
       - name: Check merge markers
         run: |
           ! grep -RInE '^(<<<<<<<|=======|>>>>>>>)' --exclude-dir=.git .
