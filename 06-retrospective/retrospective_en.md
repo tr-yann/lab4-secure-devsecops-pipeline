@@ -15,4 +15,6 @@
 - The pipeline currently relies on GitHub hosted runners. For highly regulated environments, self hosted runners with strict network controls would be required.
 - The sample application is intentionally vulnerable. In a real project, developers must be trained on secure coding practices to avoid writing these flaws in the first place.
 
+## Evidence and interpretation note
 
+The configured workflows demonstrate selected automated checks. The intentionally vulnerable fixture is expected to produce SAST findings; this is a negative test, not a clean SAST result. Do not claim that the pipeline blocks only Critical and High findings across all scanners unless a corresponding severity policy is implemented and verified.
