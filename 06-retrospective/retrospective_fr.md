@@ -15,4 +15,6 @@
 - Le pipeline s'appuie actuellement sur des runners hébergés par GitHub. Pour les environnements hautement réglementés, des runners auto-hébergés avec des contrôles réseau stricts seraient nécessaires.
 - L'application d'exemple est intentionnellement vulnérable. Dans un vrai projet, les développeurs doivent être formés aux pratiques de codage sécurisé pour éviter d'écrire ces failles en premier lieu.
 
+## Note sur les preuves et l'interprétation
 
+Les workflows configurés démontrent certains contrôles automatisés. La fixture volontairement vulnérable doit produire des constats SAST ; il s'agit d'un test négatif et non d'un résultat SAST sans vulnérabilité. Ne pas affirmer que le pipeline bloque uniquement les constats critiques et élevés pour tous les scanners sans politique de gravité implémentée et vérifiée.
