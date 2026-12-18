@@ -10,7 +10,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/usr/local/lib/python3.12/site-packages
 
-RUN apk add --no-cache python3 ca-certificates \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache python3 ca-certificates \
     && adduser -D -u 10001 app
 
 COPY --from=builder /install/lib/python3.12/site-packages/ /usr/local/lib/python3.12/site-packages/
