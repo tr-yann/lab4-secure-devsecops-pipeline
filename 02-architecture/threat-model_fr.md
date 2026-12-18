@@ -1,36 +1,34 @@
-﻿[Read in English](threat-model_en.md) | Version Française
+[Read in English](threat-model_en.md) | Version Française
 
-# Modèle de Menace de l'Application (STRIDE)
+# Modèle de menace de l'application (STRIDE)
 
-Avant d'écrire du code, nous devons comprendre les menaces qui pèsent sur l'application. Nous utilisons la méthodologie STRIDE de Microsoft pour catégoriser les menaces.
+Le modèle STRIDE structure l'analyse des menaces avant l'implémentation. Il aide à identifier les propriétés de sécurité exposées, mais ne remplace ni les tests ni la revue de conception.
 
-## Aperçu de l'Application
-L'application d'exemple est une simple API Python Flask qui gère l'authentification des utilisateurs et stocke des données dans une base de données. Elle est déployée via Docker.
+## Présentation de l'application
+L'application d'exemple est une API Python Flask qui gère l'authentification des utilisateurs et stocke des données dans une base de données. Elle est déployée avec Docker.
 
 ## Analyse STRIDE
 
-### 1. Usurpation d'Identité (Spoofing)
-- **Menace** : Un attaquant utilise des identifiants volés pour usurper l'identité d'un utilisateur légitime.
-- **Atténuation** : Imposer un hachage de mot de passe fort (bcrypt) et l'authentification multifacteur (MFA) dans la logique de l'application.
+### 1. Usurpation d'identité (Spoofing)
+- **Menace :** un attaquant utilise des identifiants volés pour usurper l'identité d'un utilisateur légitime.
+- **Atténuation :** utiliser une fonction robuste de hachage des mots de passe (telle que bcrypt ou Argon2id), protéger les flux d'authentification et imposer le MFA lorsque l'application et son fournisseur d'identité le permettent.
 
 ### 2. Altération (Tampering)
-- **Menace** : Un attaquant modifie les données en transit entre le client et l'API.
-- **Atténuation** : Imposer HTTPS/TLS 1.3 pour toutes les communications.
+- **Menace :** un attaquant modifie les données en transit entre le client et l'API.
+- **Atténuation :** imposer HTTPS avec des configurations TLS actuelles et prises en charge, et valider les données aux frontières de confiance.
 
-### 3. Répudiation (Non-repudiation)
-- **Menace** : Un utilisateur nie avoir effectué une action malveillante car il n'y a pas de piste d'audit.
-- **Atténuation** : Implémenter une journalisation JSON structurée pour tous les événements d'authentification et de modification de données.
+### 3. Répudiation (Accountability)
+- **Menace :** un utilisateur nie avoir effectué une action parce que le système ne dispose pas d'une piste d'audit fiable.
+- **Atténuation :** implémenter une journalisation JSON structurée pour les événements d'authentification et de modification des données ; protéger les journaux contre les modifications non autorisées et en restreindre l'accès.
 
-### 4. Divulgation d'Informations (Confidentialité)
-- **Menace** : L'application divulgue des données sensibles dans les messages d'erreur ou les logs.
-- **Atténuation** : Désactiver le mode debug en production. Utiliser des messages d'erreur génériques pour les utilisateurs et enregistrer la trace détaillée en interne.
+### 4. Divulgation d'informations (Confidentialité)
+- **Menace :** l'application expose des données sensibles dans les messages d'erreur ou les journaux.
+- **Atténuation :** désactiver le mode debug en dehors du développement. Retourner des messages d'erreur génériques aux utilisateurs et stocker de manière sécurisée les détails de diagnostic nécessaires, en masquant les valeurs sensibles.
 
-### 5. Déni de Service (Disponibilité)
-- **Menace** : Un attaquant inonde l'API de requêtes pour épuiser les ressources.
-- **Atténuation** : Implémenter une limitation de débit (rate limiting) sur les points de terminaison de l'API.
+### 5. Déni de service (Disponibilité)
+- **Menace :** un attaquant inonde l'API de requêtes et épuise les ressources disponibles.
+- **Atténuation :** implémenter des limites de débit, des limites de taille des requêtes et des contrôles de ressources adaptés sur les points de terminaison de l'API.
 
-### 6. Élévation de Privilèges (Autorisation)
-- **Threat** : Un utilisateur standard obtient un accès administratif en raison de contrôles d'accès défaillants.
-- **Atténuation** : Implémenter des contrôles stricts de contrôle d'accès basé sur les rôles (RBAC) sur chaque point de terminaison.
-
-
+### 6. Élévation de privilèges (Autorisation)
+- **Menace :** un utilisateur standard obtient des droits administratifs parce que les contrôles d'accès sont absents ou mal appliqués.
+- **Atténuation :** implémenter et tester des contrôles d'accès basés sur les rôles (RBAC) côté serveur sur chaque point de terminaison protégé.
