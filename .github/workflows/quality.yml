@@ -191,18 +191,18 @@ jobs:
           def slugs(text):
               counts, result = {}, set()
               for line in text.splitlines():
-                  m = re.match(r"^#{1,6}\\s+(.+?)\\s*#*\\s*$", line)
+                  m = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", line)
                   if not m: continue
                   h = re.sub(r"<[^>]+>", "", m.group(1)).lower()
-                  h = re.sub(r"[\\*_~]", "", h)
-                  h = re.sub(r"[^\\w -]", "", h)
-                  h = re.sub(r"\\s+", "-", h.strip())
+                  h = re.sub(r"[\*_~]", "", h)
+                  h = re.sub(r"[^\w -]", "", h)
+                  h = re.sub(r"\s+", "-", h.strip())
                   n = counts.get(h, 0); counts[h] = n + 1
                   result.add(h if n == 0 else f"{h}-{n}")
               return result
           for src in docs:
               body = src.read_text(encoding="utf-8-sig")
-              for m in re.finditer(r"! ?\\[[^\\]]*\\]\\(([^)]+)\\)", body):
+              for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", body):
                   raw = m.group(1).strip()
                   target = raw[1:raw.find(">")] if raw.startswith("<") and ">" in raw else raw.split()[0]
                   u = urlsplit(target)
@@ -216,7 +216,7 @@ jobs:
                       errors.append(f"{src.relative_to(root)}: missing target: {target}"); continue
                   if u.fragment and dst.suffix.lower() == ".md":
                       t = dst.read_text(encoding="utf-8-sig")
-                      anchors = set(re.findall(r"\\b(?:id|name)=[\"']([^\"']+)[\"']", t, re.I)) | slugs(t)
+                      anchors = set(re.findall(r"\b(?:id|name)=["']([^"']+)["']", t, re.I)) | slugs(t)
                       if unquote(u.fragment) not in anchors:
                           errors.append(f"{src.relative_to(root)}: missing anchor: {target}")
           repo = Path.cwd().name
@@ -228,18 +228,18 @@ jobs:
           reverse = {v:k for k,v in special.items()}
           paths = {p.relative_to(root).as_posix() for p in docs}
           for p in sorted(paths):
-              if re.search(r"_(?:EN_FR|en-fr)\\.md$", p, re.I): continue
-              if re.search(r"_en\\.md$", p, re.I):
-                  q = special.get(p, re.sub(r"_en\\.md$", "_fr.md", p, flags=re.I))
+              if re.search(r"_(?:EN_FR|en-fr)\.md$", p, re.I): continue
+              if re.search(r"_en\.md$", p, re.I):
+                  q = special.get(p, re.sub(r"_en\.md$", "_fr.md", p, flags=re.I))
                   if q not in paths: errors.append(f"{p}: missing French counterpart {q}")
-              elif re.search(r"_fr\\.md$", p, re.I):
+              elif re.search(r"_fr\.md$", p, re.I):
                   if p in reverse: q = reverse[p]
                   else:
-                      s = re.sub(r"_fr\\.md$", "", p, flags=re.I)
+                      s = re.sub(r"_fr\.md$", "", p, flags=re.I)
                       q = next((x for x in (s+"_en.md", s+".md") if x in paths), None)
                   if q is None: errors.append(f"{p}: missing English counterpart")
           if errors:
-              print("\\n".join("ERROR: "+e for e in errors))
+              print("\n".join("ERROR: "+e for e in errors))
               raise SystemExit(f"Documentation validation failed: {len(errors)} issue(s)")
           print(f"Documentation validation passed: {len(docs)} Markdown files; local links, anchors and EN/FR pairs checked.")
           PY
