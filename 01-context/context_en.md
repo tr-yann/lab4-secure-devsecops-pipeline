@@ -6,7 +6,7 @@
 A growing SaaS provider releases software several times a day. Security is still treated as a final gate, creating friction between security and engineering teams. A recent exposure of a sensitive secret in a public repository has made the need for repeatable controls clear.
 
 ## Regulatory and Compliance Context
-- **ISO/IEC 27001:2022 Annex A.8.25–A.8.28:** Secure development life cycle, application security requirements, secure system architecture and engineering, and secure coding.
+- **ISO/IEC 27001:2022 Annex A.8.25-A.8.28:** Secure development life cycle, application security requirements, secure system architecture and engineering, and secure coding.
 - **NIS2 Article 21:** Where the provider is in scope, the risk-management measures include supply-chain security and secure acquisition, development and maintenance, including vulnerability handling and disclosure.
 - **DORA:** Applies directly to financial entities within its scope, not automatically to every SaaS provider. Where this company supplies ICT services to DORA-regulated customers, relevant DORA third-party risk, contractual, audit and assurance requirements may flow through customer relationships. DORA Article 9 is relevant to the financial entity's own protection and prevention controls.
 
