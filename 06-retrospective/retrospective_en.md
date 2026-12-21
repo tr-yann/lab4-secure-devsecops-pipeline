@@ -3,8 +3,8 @@
 # Retrospective: Lab 4
 
 ## What Worked Well
-- **Shift Left Security:** Integrating Gitleaks, Semgrep, and Trivy directly into the GitHub Actions pipeline proved that security can be automated without slowing down the developer workflow.
-- **Developer Empathy:** By setting the pipeline to only block on Critical and High vulnerabilities, we ensure that developers are not frustrated by low-priority warnings.
+- **Shift-left control design:** The workflow places selected secret, static-analysis and container checks in the CI pipeline. This demonstrates where automated checks can be placed; no pipeline-overhead or developer-velocity measurement is claimed.
+- **Negative-test behaviour:** The intentionally vulnerable fixture is expected to trigger the configured Semgrep findings. The workflow verifies the expected rule identifiers and then builds, smoke-tests and scans the secure image. This is a deliberately scoped training gate, not a universal Critical/High severity policy across all scanners.
 - **Threat Modeling:** Writing the STRIDE threat model before coding the application forced me to think like an architect and identify risks early.
 
 ## What I Would Do Differently

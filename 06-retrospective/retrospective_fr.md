@@ -3,8 +3,8 @@
 # Retour d'Expérience : Lab 4
 
 ## Ce qui a bien fonctionné
-- **Sécurité Shift Left :** L'intégration de Gitleaks, Semgrep et Trivy directement dans le pipeline GitHub Actions a prouvé que la sécurité peut être automatisée sans ralentir le workflow des développeurs.
-- **Empathie pour les Développeurs :** En configurant le pipeline pour ne bloquer que les vulnérabilités critiques et élevées, nous nous assurons que les développeurs ne sont pas frustrés par des avertissements de faible priorité.
+- **Conception des contrôles Shift Left :** Le workflow place certains contrôles de secrets, d'analyse statique et d'images de conteneurs dans le pipeline CI. Il illustre l'emplacement possible de contrôles automatisés ; aucun résultat mesuré sur la surcharge du pipeline ou la vélocité des développeurs n'est revendiqué.
+- **Comportement du test négatif :** La fixture volontairement vulnérable doit déclencher les constats Semgrep configurés. Le workflow vérifie les identifiants de règles attendus, puis construit, teste et analyse l'image sécurisée. Il s'agit d'un contrôle pédagogique au périmètre défini, et non d'une politique universelle bloquant uniquement les vulnérabilités critiques et élevées dans tous les scanners.
 - **Modélisation des Menaces :** Rédiger le modèle de menace STRIDE avant de coder l'application m'a forcé à penser comme un architecte et à identifier les risques tôt.
 
 ## Ce que je ferais différemment

@@ -13,7 +13,7 @@ A product engineering team ships software rapidly, but security reviews are manu
 - **Automated Security Gates:** GitHub Actions pipeline that automatically scans code, dependencies, and containers on every pull request.
 - **Threat Modeling:** A STRIDE-based threat model for a sample application to identify risks before code is written.
 - **Policy as Code:** Clear rules on which security findings block a merge and which only generate a warning.
-- **Metrics:** Tracking the time added to the pipeline and the percentage of vulnerabilities caught before production.
+- **Metrics:** Suggested measures include pipeline duration, finding disposition, remediation lead time and the proportion of findings resolved before release. These require repeatable measurement; this repository does not claim measured delivery-time or vulnerability-reduction outcomes.
 
 ## Deliberate negative security test
 
@@ -56,7 +56,7 @@ Une équipe d'ingénierie produit livre des logiciels rapidement, mais les revue
 - **Barrières de Sécurité Automatisées :** Pipeline GitHub Actions qui scanne automatiquement le code, les dépendances et les conteneurs à chaque pull request.
 - **Modélisation des Menaces :** Un modèle de menace basé sur STRIDE pour une application d'exemple afin d'identifier les risques avant l'écriture du code.
 - **Politique as Code :** Des règles claires sur les résultats de sécurité qui bloquent un merge et ceux qui ne génèrent qu'un avertissement.
-- **Métriques :** Suivi du temps ajouté au pipeline et du pourcentage de vulnérabilités détectées avant la production.
+- **Métriques :** Les mesures proposées comprennent la durée du pipeline, le traitement des constats, le délai de correction et la proportion de constats résolus avant livraison. Elles nécessitent des mesures reproductibles ; ce dépôt ne revendique aucun résultat mesuré sur les délais de livraison ou la réduction des vulnérabilités.
 
 ## Test de sécurité négatif intentionnel
 
