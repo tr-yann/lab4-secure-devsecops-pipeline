@@ -74,3 +74,10 @@ Le fichier app.py contient volontairement des faiblesses destinées à l'exercic
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
 - [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+
+
+## Scenario status / Statut du scénario
+
+The product team and delivery scenario are illustrative. The application and security findings are training fixtures; they do not represent a production service or a real organisation's development process.
+
+L’équipe produit et le scénario de livraison sont illustratifs. L’application et les constats de sécurité sont des éléments pédagogiques ; ils ne représentent ni un service de production ni le processus de développement d’une organisation réelle.
