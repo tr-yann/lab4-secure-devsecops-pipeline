@@ -28,7 +28,7 @@ The vulnerable app.py is a seeded SAST training fixture and must never be deploy
 
 ## Additional language resource / Ressource linguistique complémentaire
 
-- [Security demonstration notes (EN)]([English](03-implementation/SECURITY-NOTES.en.md) | [Français](03-implementation/SECURITY-NOTES.fr.md))
+- [Security demonstration notes (EN)](03-implementation/SECURITY-NOTES.en.md)
 - [Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES.fr.md)
 
 ## Governance and operating documents / Documents de gouvernance et d'exploitation
