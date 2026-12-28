@@ -17,7 +17,7 @@ A product engineering team ships software rapidly, but security reviews are manu
 
 ## Deliberate negative security test
 
-The vulnerable app.py is a seeded SAST training fixture and must never be deployed. The secure_app.py companion is the only application copied into the runtime container. The secure-pipeline workflow intentionally retains the blocking Semgrep finding, verifies the expected rule IDs, and then builds, smoke-tests and scans the secure image. See 03-implementation/SECURITY-NOTES.md for the distinction and evidence.
+The vulnerable app.py is a seeded SAST training fixture and must never be deployed. The secure_app.py companion is the only application copied into the runtime container. The secure-pipeline workflow intentionally retains the blocking Semgrep finding, verifies the expected rule IDs, and then builds, smoke-tests and scans the secure image. See [English](03-implementation/SECURITY-NOTES.en.md) | [Français](03-implementation/SECURITY-NOTES.fr.md) for the distinction and evidence.
 
 ## Repository Structure
 - `01-context/`: Business problem and scope.
@@ -28,7 +28,7 @@ The vulnerable app.py is a seeded SAST training fixture and must never be deploy
 
 ## Additional language resource / Ressource linguistique complémentaire
 
-- [Security demonstration notes (EN)](03-implementation/SECURITY-NOTES.md)
+- [Security demonstration notes (EN)]([English](03-implementation/SECURITY-NOTES.en.md) | [Français](03-implementation/SECURITY-NOTES.fr.md))
 - [Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES.fr.md)
 
 ## Governance and operating documents / Documents de gouvernance et d'exploitation
