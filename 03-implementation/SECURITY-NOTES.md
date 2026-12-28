@@ -23,3 +23,10 @@ The 15 December 2026 run detected seven findings in the seeded fixture, includin
 The workflow now repeats the scan in JSON mode and asserts that all three expected rule IDs are present. This verification step must pass; the original blocking Semgrep step remains failed by design. If the expected findings disappear, the verification step fails because the negative test is no longer exercising the intended weaknesses.
 
 The secure companion is built as a multi-stage image. Its final runtime stage excludes build tooling, runs as UID 10001, passes an HTTP health smoke test, and is scanned by Trivy. A successful Trivy result applies to that exact image tag and scan run only.
+
+
+## Additional authentication regression assurance
+
+The secure companion test suite now includes SQL-injection authentication-bypass regression, verification that stored credentials are one-way password hashes, confirmation that the teaching endpoint does not issue an improvised bearer token, and checks that the health endpoint discloses no environment or database details.
+
+These tests strengthen the demonstration's regression evidence. They do not convert the sample Flask/SQLite application into a production identity service. Production still requires a managed identity provider, rate limiting, session lifecycle controls, secure deployment configuration, monitoring and independent security review.
