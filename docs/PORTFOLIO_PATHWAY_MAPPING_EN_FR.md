@@ -1,28 +1,33 @@
-# Portfolio Pathway Mapping / Cartographie des parcours
+# lab4-secure-devsecops-pipeline — Dual-door pathway application / Application aux parcours des deux portes
 
-**Status / Statut:** Planned portfolio enhancement. This maps intended applications; it does not claim all deliverables are complete or validated. / Amélioration prévue. Ce document décrit les usages visés et ne prétend pas que tous les livrables sont achevés ou validés.
+**Identity / Identité:** A primary; B supporting.
 
-## Identity / Identité
-- **Primary door / Porte principale:** A
-- **Scope / Périmètre:** Threat modelling, SAST/SCA/container scanning, secrets controls, CI/CD gates and secure release assurance.
+## Scope / Périmètre
+
+Secure software delivery, threat modelling, CI/CD security gates, SAST/SCA/container scanning, secrets management and release assurance.
 
 ## Five pathways / Cinq parcours
-- **Employment / Emploi:** DevSecOps and product-security engineering
-- **Entrepreneurship and consulting / Entrepreneuriat et conseil:** secure pipeline review
-- **Doctoral research / Recherche doctorale:** security assurance in software delivery
-- **Institutional and international / Institutionnel et international:** secure software procurement
-- **Investment and enterprise development / Investissement et développement d'entreprise:** software delivery risk.
 
-## Expected evidence / Preuves attendues
-- Executive case study with problem, scope, approach, decisions, evidence and limitations / Étude de cas exécutive avec problème, périmètre, démarche, décisions, preuves et limites.
-- Reproducible implementation or documented analytical method / Mise en œuvre reproductible ou méthode d'analyse documentée.
-- Validation record distinguishing tests, simulation, live-context validation and independent review / Relevé distinguant tests, simulation, validation en contexte et revue indépendante.
-- Consulting scope, assumptions, exclusions, client inputs and deliverables where relevant / Périmètre conseil, hypothèses, exclusions, contributions du client et livrables.
-- Research note only where question, sources, methodology and ethics are defensible / Note de recherche uniquement si question, sources, méthode et éthique sont défendables.
+| Pathway | Status | Subject-specific evidence and intended output |
+|---|---|---|
+| EMP | **Primary** | DevSecOps/AppSec leadership case: threat model, pipeline controls, findings, release gates and exception governance. |
+| CONSULT | **Primary** | Scoped secure-SDLC review, pipeline hardening, toolchain integration, developer guidance and evidence-based remediation backlog. |
+| PHD | **Supporting** | Research direction on organisational adoption and assurance of secure software delivery practices. |
+| INST | **Exploratory** | Secure software procurement and delivery assurance in public or multi-party programmes. |
+| ENTERPRISE | **Supporting** | Software delivery risk, release quality, supplier dependency and lifecycle cost trade-offs. |
 
-## Boundaries / Limites
-Keep deliberately vulnerable fixtures isolated from the secure application path.
+## Implemented or documented evidence / Preuves implémentées ou documentées
 
-Do not present portfolio artefacts as prior client delivery, production deployment, certification, academic credit or completed empirical research unless evidenced. Label synthetic data, simulations and desk research. / Ne pas présenter les artefacts comme des missions client, déploiements en production, certifications, crédits académiques ou recherches empiriques achevées sans preuves. Identifier les données synthétiques, simulations et recherches documentaires.
+Secure pipeline, isolated deliberately vulnerable fixture and secure companion implementation, Semgrep/container scanning and CI controls.
 
-See the [Dual-Track Professional Portfolio Master Specification](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_MASTER_SPEC_EN.md) for shared standards and completion gates.
+## Assurance boundaries / Limites d'assurance
+
+The vulnerable fixture is intentionally isolated. The secure companion is not production authentication. CI checks do not prove secure deployment in a live organisation.
+
+Portfolio artefacts are not prior client engagements, production deployments, certifications, academic credits or completed empirical research unless separately evidenced. Synthetic fixtures, simulations and desk research must remain labelled.
+
+Les artefacts du portfolio ne constituent pas des missions client antérieures, des déploiements en production, des certifications, des crédits académiques ou des recherches empiriques achevées sans preuves distinctes. Les fixtures synthétiques, simulations et recherches documentaires doivent rester identifiées.
+
+## Governing matrix / Matrice de référence
+
+See the [Dual-Door Portfolio Pathway Matrix](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_PATHWAY_MATRIX_EN_FR.md) and [Master Specification](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_MASTER_SPEC_EN.md).
