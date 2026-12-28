@@ -1,4 +1,4 @@
-# lab4-secure-devsecops-pipeline — Dual-door pathway application / Application aux parcours des deux portes
+# lab4-secure-devsecops-pipeline - Dual-door pathway application / Application aux parcours des deux portes
 
 **Identity / Identité:** A primary; B supporting.
 
