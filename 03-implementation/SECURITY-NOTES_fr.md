@@ -21,3 +21,9 @@ L'exécution du 15 décembre 2026 a détecté sept constats dans le support de f
 Le workflow relance désormais l'analyse en mode JSON et vérifie la présence des trois identifiants de règles attendus. Cette étape de vérification doit réussir ; l'étape Semgrep bloquante initiale reste en échec par conception. Si les constats attendus disparaissent, l'étape de vérification échoue, car le test négatif ne sollicite plus les faiblesses prévues.
 
 L'application complémentaire sécurisée est construite sous forme d'image multi-stage. Son étape finale d'exécution exclut les outils de build, fonctionne avec l'UID 10001, réussit un test HTTP de santé et est analysée par Trivy. Un résultat Trivy positif ne s'applique qu'au tag d'image et à l'exécution d'analyse concernés.
+
+## Assurance complémentaire par tests de non-régression de l'authentification
+
+La suite de tests de l'application sécurisée inclut désormais un test de non-régression contre le contournement de l'authentification par injection SQL, la vérification du stockage des mots de passe sous forme de hachages à sens unique, la confirmation que le point de terminaison pédagogique n'émet pas de jeton bearer improvisé et le contrôle de l'absence de divulgation d'informations d'environnement ou de base de données par le point de santé.
+
+Ces tests renforcent les preuves de non-régression de la démonstration. Ils ne transforment pas l'application Flask/SQLite d'exemple en service d'identité de production. Une mise en production exige toujours un fournisseur d'identité géré, une limitation de débit, des contrôles du cycle de vie des sessions, une configuration de déploiement sécurisée, une supervision et une revue de sécurité indépendante.
