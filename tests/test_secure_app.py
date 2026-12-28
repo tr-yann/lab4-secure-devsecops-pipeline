@@ -44,6 +44,7 @@ def test_login_rejects_non_json_payload(tmp_path):
 
 def test_login_rejects_sql_injection_authentication_bypass(tmp_path):
     database = tmp_path / "users.db"
+    create_app(database)
     create_user(database, "alice", "correct-horse-battery-staple")
     app = create_app(database)
     app.config.update(TESTING=True)
@@ -60,6 +61,7 @@ def test_password_is_stored_as_a_one_way_hash_not_plaintext(tmp_path):
     from werkzeug.security import check_password_hash
 
     database = tmp_path / "users.db"
+    create_app(database)
     password = "correct-horse-battery-staple"
     create_user(database, "alice", password)
     with sqlite3.connect(database) as connection:
@@ -72,6 +74,7 @@ def test_password_is_stored_as_a_one_way_hash_not_plaintext(tmp_path):
 
 def test_authentication_response_does_not_issue_an_improvised_token(tmp_path):
     database = tmp_path / "users.db"
+    create_app(database)
     create_user(database, "alice", "correct-horse-battery-staple")
     app = create_app(database)
     app.config.update(TESTING=True)
