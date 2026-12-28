@@ -1,4 +1,4 @@
-﻿# Lab 4: Secure DevSecOps Pipeline
+# Lab 4: Secure DevSecOps Pipeline
 
 [English](#english-version) | [Français](#french-version)
 
@@ -29,14 +29,14 @@ The vulnerable app.py is a seeded SAST training fixture and must never be deploy
 ## Additional language resource / Ressource linguistique complémentaire
 
 - [Security demonstration notes (EN)](03-implementation/SECURITY-NOTES.md)
-- [Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES_fr.md)
+- [Notes sur la démonstration de sécurité (FR)](03-implementation/SECURITY-NOTES.fr.md)
 
 ## Governance and operating documents / Documents de gouvernance et d'exploitation
 
-- [Pipeline metrics (EN)](04-operations/metrics_en.md)
-- [Métriques du pipeline (FR)](04-operations/metrics_fr.md)
-- [Application security policy (EN)](05-governance/appsec-policy_en.md)
-- [Politique de sécurité applicative (FR)](05-governance/appsec-policy_fr.md)
+- [Pipeline metrics (EN)](04-operations/metrics.en.md)
+- [Métriques du pipeline (FR)](04-operations/metrics.fr.md)
+- [Application security policy (EN)](05-governance/appsec-policy.en.md)
+- [Politique de sécurité applicative (FR)](05-governance/appsec-policy.fr.md)
 
 
 ---
@@ -60,7 +60,7 @@ Une équipe d'ingénierie produit livre des logiciels rapidement, mais les revue
 
 ## Test de sécurité négatif intentionnel
 
-Le fichier app.py contient volontairement des faiblesses destinées à l'exercice SAST et ne doit jamais être déployé. L'application secure_app.py est le seul code copié dans le conteneur d'exécution. Le workflow secure-pipeline conserve volontairement l'échec bloquant de Semgrep, vérifie les identifiants de règles attendus, puis construit, teste et analyse l'image sécurisée. Voir 03-implementation/SECURITY-NOTES_fr.md pour la distinction et les preuves.
+Le fichier app.py contient volontairement des faiblesses destinées à l'exercice SAST et ne doit jamais être déployé. L'application secure_app.py est le seul code copié dans le conteneur d'exécution. Le workflow secure-pipeline conserve volontairement l'échec bloquant de Semgrep, vérifie les identifiants de règles attendus, puis construit, teste et analyse l'image sécurisée. Voir 03-implementation/SECURITY-NOTES.fr.md pour la distinction et les preuves.
 
 ## Structure du Répertoire
 - `01-context/` : Problème métier et périmètre.
@@ -73,7 +73,7 @@ Le fichier app.py contient volontairement des faiblesses destinées à l'exercic
 
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
-- [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+- [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE.en-fr.md)
 
 
 ## Scenario status / Statut du scénario
